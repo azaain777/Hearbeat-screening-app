@@ -64,7 +64,26 @@ button {
 <head>
   <!-- Style goes here -->
 </head>
+  <h1>❤️ Heartbeat AI</h1>
 
+<p>Welcome to Heartbeat Screening</p>
+
+<button onclick="startDemo()">Start Demo</button>
+
+<p id="result">Your result will appear here.</p>
+
+<script>
+function startDemo() {
+  document.getElementById("result").innerText =
+    "Demo completed. This is not a real heartbeat reading.";
+
+  const voice = new SpeechSynthesisUtterance(
+    "Demo completed. This is not a real heartbeat reading."
+  );
+
+  speechSynthesis.speak(voice);
+}
+</script>
 <body>
   <!-- App screen goes here -->
 </body>
