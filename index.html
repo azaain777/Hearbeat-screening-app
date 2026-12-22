@@ -11,7 +11,28 @@ In the Enter file content box, copy and paste this complete code:
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HeartCare - Heartbeat Monitor</title>
 <style>
-body {
+
+<script>
+function speakHeartbeatResult(bpm) {
+  if (!('speechSynthesis' in window)) {
+    alert("Voice narration is not supported on this device.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  let message = "Your heartbeat screening is complete. Your recorded heart rate is " 
+    + bpm + " beats per minute.";
+
+  let voice = new SpeechSynthesisUtterance(message);
+  voice.lang = "en-US";
+  voice.rate = 0.9;
+  voice.pitch = 1;
+
+  window.speechSynthesis.speak(voice);
+}
+</script>
+ {
   font-family: Arial, sans-serif;
   background: #101827;
   color: white;
