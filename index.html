@@ -62,6 +62,27 @@ button {
 </style>
 </head>
 <body>
+<script>
+function speakHeartbeatResult(bpm) {
+  if (!('speechSynthesis' in window)) {
+    alert("Voice narration is not supported on this device.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  let message = "Your heartbeat screening is complete. Your recorded heart rate is " 
+    + bpm + " beats per minute.";
+
+  let voice = new SpeechSynthesisUtterance(message);
+  voice.lang = "en-US";
+  voice.rate = 0.9;
+  voice.pitch = 1;
+
+  window.speechSynthesis.speak(voice);
+}
+</script>
+
 <div class="card">
 <h1>❤️ HeartCare</h1>
 <p>Heartbeat Wellness Demo</p>
